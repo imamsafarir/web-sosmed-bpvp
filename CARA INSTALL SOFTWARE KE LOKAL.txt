@@ -71,8 +71,16 @@ php artisan shield:generate --all --ignore-existing-policies
 php artisan db:seed
 
 
+
 # 1. Download library Javascript (Vite, Tailwind, Alpine.js)
 npm install
 
 # 2. Jalankan server development (Biar loading aset cepat & auto-reload)
 npm run dev
+
+
+# Membersihkan seluruh cache konfigurasi Laravel
+php artisan optimize:clear
+
+# Mempublikasikan ulang aset Livewire agar link-nya diperbarui ke HTTPS
+php artisan livewire:publish --assets
