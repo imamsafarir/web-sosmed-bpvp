@@ -1,0 +1,78 @@
+upload ke panel, buat jadi zip nanti di unzip dalam panel
+buat database
+ubah .env untuk database
+
+php artisan migrate:fresh --seed
+php artisan shield:generate --all
+
+# 1. Hapus folder node_modules dan file lock
+rm -rf node_modules package-lock.json
+
+# 2. Install ulang (pastikan koneksi internet server lancar)
+npm install
+
+# 3. Build ulang
+npm run build
+
+
+# 1. Hapus versi lama (opsional, tapi disarankan)
+apt-get remove nodejs -y
+apt-get autoremove -y
+
+# 2. Ambil repository Node.js Versi 20 (Versi yang diminta Vite)
+curl -fsSL https://deb.nodesource.com/setup_20.x | bash -
+
+# 3. Install Node.js baru
+apt-get install -y nodejs
+
+# 4. Cek versi (Harus muncul v20.x.x)
+node -v
+
+
+# 1. Masuk ke folder project
+cd /www/wwwroot/timsosmed.sirkelta.my.id
+
+# 2. Hapus folder sampah lama
+rm -rf node_modules package-lock.json
+
+# 3. Install ulang (Sekarang pakai Node v20)
+npm install
+
+# 4. Build Project
+npm run build
+
+chown -R www:www /www/wwwroot/timsosmed.sirkelta.my.id
+chmod -R 755 /www/wwwroot/timsosmed.sirkelta.my.id
+
+
+-------------------------------------
+cd /www/wwwroot/aaPanel/website
+
+# 1. Download library PHP (Laravel, Filament, Spatie, dll)
+composer install
+
+# 2. Duplikat file settingan environment (karena .env asli tidak ikut di git)
+copy .env.example .env
+
+# 3. Buat kunci keamanan aplikasi baru
+php artisan key:generate
+
+# 4. Buat shortcut folder storage (Wajib biar gambar profil/upload muncul)
+php artisan storage:link
+
+
+# 1. Reset database & buat tabel baru
+php artisan migrate:fresh
+
+# 2. Generate Permission Shield (PENTING: Jawab 'yes' jika ditanya)
+php artisan shield:generate --all --ignore-existing-policies
+
+# 3. Isi data dummy & user admin (Super Admin, Pembina, dll)
+php artisan db:seed
+
+
+# 1. Download library Javascript (Vite, Tailwind, Alpine.js)
+npm install
+
+# 2. Jalankan server development (Biar loading aset cepat & auto-reload)
+npm run dev
